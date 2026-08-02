@@ -1,0 +1,120 @@
+/* Custom Styles for ABHAY KUMAR Portfolio */
+@layer utilities {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: rgba(20, 19, 19, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(142, 145, 146, 0.18);
+}
+
+/* Glassmorphism Cards with Hover Response */
+.glass-card {
+  background: rgba(20, 19, 19, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(142, 145, 146, 0.18);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(208, 188, 255, 0.6);
+  box-shadow: 0 0 40px -10px rgba(208, 188, 255, 0.25);
+  transform: translateY(-6px);
+}
+
+/* Electric Glow Layer */
+.electric-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at center, rgba(208, 188, 255, 0.12) 0%, transparent 70%);
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.glass-card:hover .electric-glow {
+  opacity: 1;
+}
+
+/* Neon Border Glow Effect */
+.neon-border-glow {
+  position: relative;
+}
+
+.neon-border-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg, #d0bcff, #895af4, #06b6d4);
+  z-index: -1;
+  opacity: 0.2;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+}
+
+.neon-border-glow:hover::after {
+  opacity: 0.8;
+}
+
+/* Hero Headline Shadow */
+.hero-headline {
+  text-shadow: 0 0 50px rgba(208, 188, 255, 0.25);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0e0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #353434;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #895af4;
+}
+
+/* Range Input Styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: #2b2a2a;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #d0bcff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(208, 188, 255, 0.6);
+  transition: transform 0.2s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Filter Button Active State */
+.filter-btn.active {
+  background: rgba(208, 188, 255, 0.2);
+  border-color: #d0bcff;
+  color: #d0bcff;
+}
+
+/* Navigation active link styling */
+.nav-link.active-nav {
+  color: #d0bcff;
+  border-bottom: 2px solid #d0bcff;
+  padding-bottom: 2px;
+}
