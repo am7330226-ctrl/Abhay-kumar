@@ -1,1 +1,10 @@
-.vercel
+# Dependencies
+node_modules/
+
+# Vercel & Environment
+.vercel/
+.env
+.env*.local
+
+# Logs
+*.log
