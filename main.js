@@ -115,6 +115,8 @@ function initModals() {
   const closeConnectBtn = document.getElementById("close-connect-btn");
   const connectForm = document.getElementById("connect-form");
   const successState = document.getElementById("transmission-success");
+  const errorState = document.getElementById("transmission-error");
+  const transmitBtn = document.getElementById("transmit-btn");
 
   function openConnect() {
     if (connectModal) {
@@ -140,18 +142,41 @@ function initModals() {
   }
 
   if (connectForm) {
-    connectForm.addEventListener("submit", (e) => {
+    connectForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      connectForm.classList.add("hidden");
-      if (successState) successState.classList.remove("hidden");
-      setTimeout(() => {
-        closeConnect();
+      if (errorState) errorState.classList.add("hidden");
+      if (transmitBtn) {
+        transmitBtn.disabled = true;
+        transmitBtn.innerText = "SENDING...";
+      }
+
+      try {
+        const response = await fetch(connectForm.action, {
+          method: "POST",
+          body: new FormData(connectForm),
+          headers: { "Accept": "application/json" }
+        });
+
+        if (!response.ok) throw new Error("Form submission failed");
+
+        connectForm.classList.add("hidden");
+        if (successState) successState.classList.remove("hidden");
         setTimeout(() => {
-          connectForm.classList.remove("hidden");
-          if (successState) successState.classList.add("hidden");
-          connectForm.reset();
-        }, 400);
-      }, 2500);
+          closeConnect();
+          setTimeout(() => {
+            connectForm.classList.remove("hidden");
+            if (successState) successState.classList.add("hidden");
+            connectForm.reset();
+          }, 400);
+        }, 2500);
+      } catch (err) {
+        if (errorState) errorState.classList.remove("hidden");
+      } finally {
+        if (transmitBtn) {
+          transmitBtn.disabled = false;
+          transmitBtn.innerText = "SEND MESSAGE";
+        }
+      }
     });
   }
 

@@ -625,25 +625,29 @@
         </div>
       </div>
 
-      <form id="connect-form" class="space-y-4 font-mono text-xs">
+      <form id="connect-form" class="space-y-4 font-mono text-xs" action="https://formspree.io/f/xgoggqpy" method="POST">
         <div>
           <label class="block text-on-surface-variant mb-1 uppercase">YOUR NAME</label>
-          <input type="text" required placeholder="Enter your name..." class="w-full bg-surface-container border border-outline-variant/40 rounded px-4 py-3 text-on-surface focus:border-tertiary focus:ring-0 transition-colors">
+          <input type="text" name="name" required placeholder="Enter your name..." class="w-full bg-surface-container border border-outline-variant/40 rounded px-4 py-3 text-on-surface focus:border-tertiary focus:ring-0 transition-colors">
         </div>
 
         <div>
           <label class="block text-on-surface-variant mb-1 uppercase">YOUR EMAIL</label>
-          <input type="email" required placeholder="name@domain.com" class="w-full bg-surface-container border border-outline-variant/40 rounded px-4 py-3 text-on-surface focus:border-tertiary focus:ring-0 transition-colors">
+          <input type="email" name="email" required placeholder="name@domain.com" class="w-full bg-surface-container border border-outline-variant/40 rounded px-4 py-3 text-on-surface focus:border-tertiary focus:ring-0 transition-colors">
         </div>
 
         <div>
           <label class="block text-on-surface-variant mb-1 uppercase">MESSAGE</label>
-          <textarea rows="4" required placeholder="How can I help you build your project?" class="w-full bg-surface-container border border-outline-variant/40 rounded px-4 py-3 text-on-surface focus:border-tertiary focus:ring-0 transition-colors"></textarea>
+          <textarea rows="4" name="message" required placeholder="How can I help you build your project?" class="w-full bg-surface-container border border-outline-variant/40 rounded px-4 py-3 text-on-surface focus:border-tertiary focus:ring-0 transition-colors"></textarea>
         </div>
 
-        <button type="submit" id="transmit-btn" class="w-full py-4 rounded bg-tertiary text-tertiary-container font-mono font-bold tracking-widest hover:bg-white transition-all shadow-lg uppercase">
+        <button type="submit" id="transmit-btn" class="w-full py-4 rounded bg-tertiary text-tertiary-container font-mono font-bold tracking-widest hover:bg-white transition-all shadow-lg uppercase disabled:opacity-50 disabled:cursor-not-allowed">
           SEND MESSAGE
         </button>
+
+        <p id="transmission-error" class="hidden text-center text-red-400 normal-case">
+          Something went wrong sending your message. Please try again, or email am7330226@gmail.com directly.
+        </p>
       </form>
 
       <!-- Transmission Success State -->
